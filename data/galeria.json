@@ -1,3 +1,9 @@
 {
-  "fotos": []
+  "fotos": [
+    {
+      "categoria": "tableros",
+      "imagen": "/assets/subidas/whatsapp-image-2026-11-28-at-17.43.27.jpeg",
+      "titulo": "Union Agricola de Avellaneda"
+    }
+  ]
 }
