@@ -1,0 +1,9 @@
+# Sitio estático: no hay compilación, se publica la carpeta tal cual.
+[build]
+  publish = "."
+
+# Las fotos del panel deben verse apenas se suben.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache"

@@ -1,0 +1,47 @@
+# Panel de administración de DAE (Decap CMS).
+# Solo pueden entrar las cuentas de GitHub con permiso de escritura en este repositorio.
+backend:
+  name: github
+  repo: Kaos774/dae-web   # cambiar si el repositorio tiene otro dueño o nombre
+  branch: main
+  commit_messages:
+    update: 'Galería: actualizar fotos'
+
+locale: es
+site_url: https://dae-industrial.netlify.app
+display_url: https://dae-industrial.netlify.app
+logo_url: https://dae-industrial.netlify.app/assets/logo/logo.webp
+
+media_folder: assets/subidas
+public_folder: /assets/subidas
+
+collections:
+  - name: galeria
+    label: Galería de obras
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: fotos
+        label: Fotos de obras
+        file: data/galeria.json
+        fields:
+          - label: Fotos
+            name: fotos
+            label_singular: foto
+            widget: list
+            add_to_top: true
+            summary: '{{fields.titulo}}'
+            fields:
+              - {label: Foto, name: imagen, widget: image, hint: 'Formato JPG o PNG. Preferentemente horizontal.'}
+              - {label: Descripción, name: titulo, widget: string, hint: 'Ejemplo: Tablero de comando para silo'}
+              - label: Categoría
+                name: categoria
+                widget: select
+                default: tableros
+                options:
+                  - {label: Tableros y comandos, value: tableros}
+                  - {label: Automatización y control, value: control}
+                  - {label: Montajes, value: montajes}
+                  - {label: Motores, value: motores}
+                  - {label: Mantenimiento, value: correctivo}
